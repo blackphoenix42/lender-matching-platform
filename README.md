@@ -56,3 +56,40 @@ npm run dev -- --host 0.0.0.0 --port 5173
 - `POST /lenders/{lender_id}/policy_versions`
 - `PUT /policy_versions/{policy_version_id}`
 - `POST /policy_versions/{policy_version_id}/activate`
+
+## GitHub Pages Deployment
+
+The frontend is configured for GitHub Pages deployment.
+
+### Setup
+
+1. **Enable GitHub Pages** in your repository settings:
+   - Go to Settings > Pages
+   - Source: Deploy from a branch
+   - Branch: `gh-pages` (or use GitHub Actions)
+
+2. **Configure Backend API URL** (if deploying backend separately):
+   - Go to Settings > Secrets and variables > Actions
+   - Add a secret named `VITE_API_BASE` with your backend API URL
+   - Or update `frontend/src/api.ts` with your backend URL
+
+3. **Deploy automatically**:
+   - Push to `master` or `main` branch
+   - GitHub Actions will build and deploy automatically
+   - The site will be available at: `https://yourusername.github.io/lender-matching-platform/`
+
+### Manual Build
+
+To build for GitHub Pages locally:
+```bash
+cd frontend
+GITHUB_PAGES=true npm run build
+```
+
+The built files will be in `frontend/dist/` and can be deployed to GitHub Pages.
+
+### Note
+
+- The frontend uses HashRouter for GitHub Pages compatibility
+- Update `vite.config.ts` base path if your repository name differs
+- Backend must be deployed separately (e.g., Heroku, Railway, Render)
