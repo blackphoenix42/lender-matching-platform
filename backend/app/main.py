@@ -8,7 +8,8 @@ from . import models
 from .schemas import (
     LoanApplicationCreate, LoanApplicationOut,
     LenderOut, PolicyVersionOut, PolicyVersionCreate, PolicyVersionUpdate,
-    UnderwriteStartOut, UnderwritingRunOut, MatchResultOut
+    UnderwriteStartOut, UnderwritingRunOut, MatchResultOut,
+    BusinessIn, GuarantorIn, BusinessCreditIn, EquipmentIn, LoanRequestIn
 )
 from .seed import seed_if_needed
 from .underwriting import run_underwriting
@@ -40,11 +41,45 @@ def _app_to_out(app_obj: models.LoanApplication) -> LoanApplicationOut:
     return LoanApplicationOut(
         id=app_obj.id,
         status=app_obj.status,
-        business=app_obj.business.__dict__ | {},
-        guarantor=app_obj.guarantor.__dict__ | {},
-        business_credit=app_obj.business_credit.__dict__ | {},
-        equipment=app_obj.equipment.__dict__ | {},
-        loan_request=app_obj.loan_request.__dict__ | {},
+        business=BusinessIn(
+            name=app_obj.business.name,
+            industry=app_obj.business.industry,
+            state=app_obj.business.state,
+            time_in_business_months=app_obj.business.time_in_business_months,
+            annual_revenue=app_obj.business.annual_revenue,
+            industry_experience_years=app_obj.business.industry_experience_years,
+            fleet_size=app_obj.business.fleet_size,
+        ),
+        guarantor=GuarantorIn(
+            fico=app_obj.guarantor.fico,
+            is_us_citizen=app_obj.guarantor.is_us_citizen,
+            has_bankruptcy=app_obj.guarantor.has_bankruptcy,
+            bankruptcy_discharge_years_ago=app_obj.guarantor.bankruptcy_discharge_years_ago,
+            has_tax_lien=app_obj.guarantor.has_tax_lien,
+            has_judgement=app_obj.guarantor.has_judgement,
+            has_foreclosure=app_obj.guarantor.has_foreclosure,
+            has_repossession=app_obj.guarantor.has_repossession,
+            recent_collections_or_chargeoffs_years=app_obj.guarantor.recent_collections_or_chargeoffs_years,
+        ),
+        business_credit=BusinessCreditIn(
+            paynet_score=app_obj.business_credit.paynet_score,
+            num_tradelines=app_obj.business_credit.num_tradelines,
+            comparable_installment_percent=app_obj.business_credit.comparable_installment_percent,
+        ),
+        equipment=EquipmentIn(
+            type=app_obj.equipment.type,
+            year=app_obj.equipment.year,
+            mileage=app_obj.equipment.mileage,
+            hours=app_obj.equipment.hours,
+            purchase_type=app_obj.equipment.purchase_type,
+            is_titled_asset=app_obj.equipment.is_titled_asset,
+        ),
+        loan_request=LoanRequestIn(
+            amount=app_obj.loan_request.amount,
+            term_months=app_obj.loan_request.term_months,
+            down_payment_percent=app_obj.loan_request.down_payment_percent,
+            soft_cost_percent=app_obj.loan_request.soft_cost_percent,
+        ),
     )
 
 # ---------- Applications ----------
